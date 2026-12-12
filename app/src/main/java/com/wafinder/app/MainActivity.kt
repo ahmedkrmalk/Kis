@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -172,13 +173,4 @@ fun Messages(vm: Vm, files: List<Item>) {
             if (vm.messages.isNotEmpty()) OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("بحث في الرسائل") }, singleLine = true)
         }
         val shown = if (q.isBlank()) vm.messages else vm.messages.filter { it.text.contains(q, true) || it.chat.contains(q, true) }
-        items(shown.take(1000)) { m ->
-            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = if (m.fromMe) Color(0xFFDCF8C6) else Color(0xFFF1F1F1))) {
-                Column(Modifier.padding(10.dp)) {
-                    Text(m.chat.substringBefore('@') + " • " + fmt(m.time), style = MaterialTheme.typography.labelSmall)
-                    Text(m.text)
-                }
-            }
-        }
-    }
-}
+        items(shown.take(1000)) {
